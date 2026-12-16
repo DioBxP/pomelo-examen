@@ -55,7 +55,7 @@ p { margin-top:12px }
 .current b { color:var(--lime); font-weight:750 }
 .bar { display:flex; flex-direction:column-reverse; width:58%; max-width:52px; background:#ffffff0c; overflow:hidden; border-radius:8px 8px 2px 2px }
 .bar div { box-shadow:inset 0 1px 0 #ffffff20; filter:brightness(1.22) }
-#projects { max-height:285px; overflow-y:auto; padding-right:3px }
+#projects { max-height:345px; overflow-y:auto; padding-right:3px }
 #proyectos p { margin:8px 0 4px }
 article { padding:10px 0 }
 article+article,.row+.row { border-top:1px solid #e9efeb }
@@ -68,6 +68,9 @@ article+article,.row+.row { border-top:1px solid #e9efeb }
 .track div { background:var(--accent); height:100%; border-radius:inherit }
 .caption { font-size:12px }
 .caption b { font-weight:600 }
+.estado { font-weight:600; padding:2px 10px; border-radius:20px; background:#e2f3e8; color:#166046 }
+.estado.alerta { background:#fff0d2; color:#7d4f00 }
+.estado.excedido { background:#ffe1da; color:#9c2f22 }
 #sesiones { margin-top:20px }
 .filters { margin:20px 0 14px; flex-wrap:wrap }
 .filters input,.filters select { font-size:14px; max-width:100% }

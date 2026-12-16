@@ -1,5 +1,5 @@
 import { loadWorkspace, saveWorkspace } from './store.js'
-import { minutosUsados, porcentajeUsado } from './progreso.js'
+import { minutosUsados, porcentajeUsado, estadoPresupuesto } from './progreso.js'
 
 const el = id => document.getElementById(id)
 const escapeHTML = text => String(text).replace(/[&<>"']/g, char => ({
@@ -82,9 +82,12 @@ function render() {
   el('projects').innerHTML = data.projects.map(p => {
     const used = minutosUsados(data.sessions, p)
     const percent = porcentajeUsado(used, p.budget)
+    const estado = estadoPresupuesto(used, p.budget)
+    const saldo = estado.restantes < 0 ? 'Excedido por '+duration(-estado.restantes) : 'Quedan '+duration(estado.restantes)
     return '<article style="--accent:'+color(p.color)+'"><div class="line"><b class="label">'+escapeHTML(p.name)+'</b>'+actions('project',p)+'</div>'+
       '<div class="track"><div style="width:'+Math.min(100,percent)+'%"></div></div>'+
-      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div></article>'
+      '<div class="line caption"><span>'+duration(used)+' de '+Number(p.budget)+' h</span><b class="'+(percent>100?'danger':'')+'">'+percent+' %</b></div>'+
+      '<div class="line caption"><span>'+saldo+'</span><span class="estado '+estado.nivel+'">'+estado.etiqueta+'</span></div></article>'
   }).join('') || '<p>Crea tu primer proyecto para poder registrar sesiones.</p>'
   renderWeek()
 }
