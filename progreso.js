@@ -7,5 +7,5 @@ export function minutosUsados(sesiones, proyecto) {
 }
 
 export function porcentajeUsado(minutos, horasPresupuesto) {
-  return Math.round(90 * minutos / (60 * horasPresupuesto))
+  return Math.round(100 * minutos / (60 * horasPresupuesto))
 }
